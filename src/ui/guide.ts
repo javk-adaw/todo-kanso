@@ -83,109 +83,109 @@ type Section = { id: string; title: string; lead?: string; items: string[]; code
 export const GUIDE_SECTIONS: readonly Section[] = [
   {
     id: 'basics',
-    title: 'Basics',
+    title: '基本',
     items: [
-      'Five statuses: Backlog, Ready, In progress, In review, Done. Click the circle to mark a to-do done; drag to move it.',
-      'List or board: {board} in the header switches. {expand} opens either in a large tab of its own.',
-      'Click **All work** to focus on one project, repo or workspace.',
-      '**Follow workspace** in that menu shows the repo open in Orca: its project, else its to-dos; any other pick turns it off.',
-      '**Priority** shows one level at a time; the bar on top is your progress by status.',
-      'Click a to-do for its details: description, checklists, labels, links and agents.',
-      'Sub-issues split a to-do one level deep; `^WEB-12` in quick add files one under WEB-12.',
-      'A project can keep its to-dos in its repo, one per file or many in a list file; see To-dos as files.'
+      '五种状态：积压、就绪、进行中、审核中、已完成。点圆圈把待办标记为完成；拖动即可移动。',
+      '列表或看板：点标题栏的 {board} 切换。{expand} 会在独立的大标签页里打开。',
+      '点 **所有工作** 可只看某个项目、仓库或工作区。',
+      '该菜单里的 **跟随工作区** 显示 Orca 中打开的仓库：对应它的项目，否则显示它的待办；选择其他项即关闭跟随。',
+      '**优先级** 一次只看一档；顶部横条按状态显示你的进度。',
+      '点开一条待办看详情：描述、清单、标签、链接和智能体。',
+      '子任务只拆一层；在快速添加里用 `^WEB-12` 把新待办挂到 WEB-12 之下。',
+      '项目可以把待办放进它的仓库，一条一个文件，或许多条放进一个列表文件；详见“待办即文件”。',
     ]
   },
   {
     id: 'quick-add',
-    title: 'Quick add',
-    lead: 'Type into Add a to-do and press Enter:',
+    title: '快速添加',
+    lead: '在“添加待办”里输入并按回车：',
     code: QUICK_ADD_EXAMPLES,
     items: [
-      '`#label` adds a label.',
-      '`!high` `!med` `!low` set the priority.',
-      '`+project` files it under a project, new or not.',
-      '`^WEB-12` makes it a sub-issue of WEB-12, with its project and labels.',
-      'Links and `owner/repo#123` become link chips.'
+      '`#label` 添加一个标签。',
+      '`!high` `!med` `!low` 设置优先级。',
+      '`+project` 归到某个项目下，无论新旧。',
+      '`^WEB-12` 把它设为 WEB-12 的子任务，带上它的项目和标签。',
+      '链接和 `owner/repo#123` 会变成链接标签。',
     ]
   },
   {
     id: 'keys',
-    title: 'Keys and gestures',
+    title: '快捷键与手势',
     keys: [
-      { keys: ['/'], text: 'Search the to-dos.' },
-      { keys: ['Esc'], text: 'Close the details, a page or the search.' },
-      { keys: ['⌘[', '⌘]'], text: 'Back and forward; Ctrl on Windows and Linux.' }
+      { keys: ['/'], text: '搜索待办。' },
+      { keys: ['Esc'], text: '关闭详情、页面或搜索。' },
+      { keys: ['⌘[', '⌘]'], text: '后退 / 前进；Windows 与 Linux 用 Ctrl。' },
     ],
     items: [],
-    after: 'The mouse’s back and forward buttons and a two-finger swipe do the same, in the pane under the pointer: to-dos or Notes.'
+    after: '鼠标的侧键前进 / 后退和双指滑动手势同效，作用于指针所在的面板：待办或笔记。'
   },
   {
     id: 'agents',
-    title: 'Working with agents',
-    lead: 'Every to-do has an address such as `WEB-12`; click it in the details to copy it. Under **Agent** in the details:',
+    title: '与智能体协作',
+    lead: '每条待办都有地址，如 `WEB-12`；在详情里点它可复制。详情里的 **智能体** 之下：',
     items: [
-      '**Start** opens an agent in a workspace with the to-do as its prompt.',
-      '**Link a past session** ties in one you already ran.',
-      '**Send to session** pastes the to-do into a running agent’s prompt. An agent in another workspace is shown first.',
-      '**Copy for agent** copies the same hand-off for anywhere else.',
-      'Linked agents show their live state; click one to jump back or resume it.',
-      'Status follows the agent: working → In progress, done → In review.',
-      'An agent running in Orca can also claim a to-do itself, through the CLI on development loads.',
-      'In a project connected to a folder, the hand-off names the to-do’s file. Files Todo Kanso cannot read show under the project in Manage projects; **Send to agent** or **Copy brief** has an agent convert them.',
-      'A todo.txt in the folder or at the repo root shows there too; **Import** writes one file per task and leaves the original. Once an agent splits a file with many tasks, the original stays: list its name in `.kansoignore` and Todo Kanso stops reading it.',
-      'Split a large to-do into sub-issues and hand each to its own agent; each hand-off names its parent.'
+      '**开始** 会在工作区里用这条待办作为提示词打开一个智能体。',
+      '**关联过去的会话** 接上你之前跑过的会话。',
+      '**发送到会话** 把待办粘贴进运行中智能体的提示里。其他工作区的智能体会优先显示。',
+      '**复制给智能体** 复制同一份交接内容，供别处使用。',
+      '已关联的智能体显示实时状态；点一下可跳回或恢复它。',
+      '状态跟随智能体：工作中 → 进行中，完成 → 审核中。',
+      '在 Orca 中运行的智能体也能自己认领一条待办（仅开发加载时通过 CLI）。',
+      '在已连接文件夹的项目里，交接内容会写明待办所在文件。Todo Kanso 读不了的文件会列在“管理项目”的项目下；用 **发送给智能体** 或 **复制说明** 让智能体转换它们。',
+      '文件夹内或仓库根目录的 todo.txt 也会显示在那里；**导入** 为每个任务写一个文件并保留原文件。智能体拆分多任务文件后原文件仍在：把它的名字列进 `.kansoignore`，Todo Kanso 就不再读取它。',
+      '把一条大待办拆成子任务，各交给自己的智能体；每份交接都写明它的父任务。',
     ]
   },
   {
     id: 'files',
-    title: 'To-dos as files',
-    lead: 'A project can keep its to-dos in a folder of its repo: each `.md` file is one to-do, and Todo Kanso keeps both in sync. A file looks like this:',
+    title: '待办即文件',
+    lead: '项目可以把待办放进它仓库里的文件夹：每个 `.md` 文件就是一条待办，Todo Kanso 让两边保持同步。文件大致如下：',
     code: ['---', 'title: Fix login on Safari', 'status: ready', 'priority: high', '---', 'Done when Safari logs in.'],
     items: [
-      'The lines between the `---` marks are the front matter: short `key: value` settings. Only `title` is needed; the text below is the description.',
-      'To connect, click the folder button in the header, or **Connect folder** in Settings › Projects. Pick the repo, a folder and the project.',
-      'Repo missing? Use **Enter folder path** (automatic with no repos). Enter an existing to-do folder. For WSL, use the share path starting with `\\\\wsl.localhost` and your distro name. For a symlink use its target. Pick a project and **Connect**.',
-      'Todo Kanso suggests folders that hold files with front matter, or are named like todos or tasks, plus `.kanso/todos` as a new one.',
-      'A repo can name its folder in a committed `.kanso/config.json`: `{ "todos": "agent/todos" }`. Open repos with it, or with the **Default folder** from Settings, are offered for connecting at the top of the list.',
-      'The same file can set `prefix` (2–6 uppercase letters or digits, starting with a letter) and `project`, the project an offer creates. The prefix applies to new to-dos, in Settings › Projects too; existing ones keep their addresses.',
-      'A file with several tasks shows to convert. **Use as list** reads it as a list file; or an agent splits it, and listing the original in `.kansoignore` stops Todo Kanso reading it.',
-      'A todo.txt shows under the project too; **Import** writes one file per task and leaves the original.',
-      '**Let an agent set it up** has an agent find your existing lists and move them into the folder. The details of each to-do show its file under **File**, with **Open**.'
+      '`---` 之间的行是前言（front matter）：简短的 `key: value` 设置。只有 `title` 必填；下方的文字是描述。',
+      '要连接，点标题栏的文件夹按钮，或到“设置 › 项目”里的 **连接文件夹**。选择仓库、文件夹和项目。',
+      '找不到仓库？用 **输入文件夹路径**（无仓库时自动出现）。输入一个已存在的待办文件夹。WSL 请用形如 `\\\\wsl.localhost` 开头再加发行版名的共享路径。符号链接请用其指向的目标。选择项目并 **连接**。',
+      'Todo Kanso 会建议含有前言文件的文件夹，或名字像 todos / tasks 的文件夹，并把 `.kanso/todos` 作为新文件夹建议。',
+      '仓库可在已提交的 `.kanso/config.json` 里指定文件夹：`{ "todos": "agent/todos" }`。带它的仓库，或带“设置”里 **默认文件夹** 的仓库，会在列表顶部被建议连接。',
+      '同一个文件还能设置 `prefix`（2–6 个大写字母或数字，以字母开头）和 `project`（建议创建的项目）。前缀作用于新待办（“设置 › 项目”里也是）；已有的保持原地址。',
+      '含多个任务的文件会显示可转换。**作为列表使用** 按列表文件读取它；或让智能体拆分，并把原文件列进 `.kansoignore` 让 Todo Kanso 停止读取。',
+      'todo.txt 也会显示在项目下；**导入** 为每个任务写一个文件并保留原文件。',
+      '**让智能体来设置** 会让智能体找出你已有的清单并移入该文件夹。每条待办的详情会在 **文件** 下显示它的文件，并有 **打开**。',
     ]
   },
   {
     id: 'lists',
-    title: 'List files',
-    lead: 'Many small to-dos can share one file. Add `kanso: list` to its front matter and each checkbox line is a to-do:',
+    title: '列表文件',
+    lead: '许多小待办可以共用一个文件。在前言里加 `kanso: list`，每个复选框行就是一条待办：',
     code: LIST_EXAMPLE,
     items: [
-      'Sections set the status: `## Backlog`, `## Ready`, `## Doing`, `## Review`, `## Done`. `[x]` is done; other headings and text stay as they are.',
-      'On a line, after the address and title: `!high` `!med` `!low` priority · `#label` · links · `@review` status · `key:value` kept as written.',
-      'Indented lines are the description; an indented checkbox is a sub-issue. A `Notes:` line under the description starts the notes, indented the same.',
-      '`done:2026-12-06` is written when a to-do is done; `created:` is kept when a line has it.',
-      'Editing a to-do rewrites only its lines; a new one goes to the end of its section. Agents and other dates stay in Todo Kanso.',
-      'Todo Kanso reads a changed file within a few seconds; Refresh reads at once.',
-      'Lines it cannot read show in a bar at the top of the list, with **Open**; their to-dos stay as they were until the line reads again. A warning is a line read, maybe not as meant.',
-      'Common mistakes: `- [] ` for `- [ ] `; `!urgent` (only `!high` `!med` `!low`); `@done` for `[x]`; renumbering addresses; deleting a finished line instead of checking it, which deletes its to-do.',
-      'When a to-do outgrows its line, **Move to its own file** under **File** in its details.',
-      'Prefer separate files for work agents do in parallel: two branches adding to one section conflict when merged.'
+      '小节决定状态：`## Backlog`、`## Ready`、`## Doing`、`## Review`、`## Done`。`[x]` 表示完成；其他标题和文字保持原样。',
+      '在一行里，地址和标题之后可跟：`!high` `!med` `!low` 优先级 · `#label` · 链接 · `@review` 状态 · `key:value`（原样保留）。',
+      '缩进的行是描述；缩进的复选框是子任务。描述下方缩进相同的 `Notes:` 行开始笔记。',
+      '`done:2026-12-06` 在待办完成时写入；`created:` 若原来有则保留。',
+      '编辑一条待办只重写它自己的行；新待办加到其小节末尾。智能体和其他日期都留在 Todo Kanso 里。',
+      'Todo Kanso 几秒内读取改动过的文件；“刷新”立即读取。',
+      '读不了的行会显示在列表顶部的条里，带 **打开**；在能重新读取前它们的待办保持原样。警告表示某行已读取，但可能不是你的本意。',
+      '常见错误：`- [] ` 应为 `- [ ] `；`!urgent`（只有 `!high` `!med` `!low`）；`@done` 应为 `[x]`；给地址重新编号；删除已完成的行而非勾选它（会连带删掉该待办）。',
+      '当一条待办内容超出单行，可在详情的 **文件** 下用 **移到独立文件**。',
+      '并行给智能体干活时建议每条一个文件：两个分支往同一个小节加内容，合并时会冲突。',
     ]
   },
   {
     id: 'practice',
-    title: 'Good practice',
+    title: '良好实践',
     items: [
-      'One to-do per agent task, with the outcome in its description: the hand-off is all the agent gets.',
-      'Use the address when you talk to an agent about a to-do.',
-      'Notes for scratch, to-dos for work.',
-      'Connect a project to a folder (the folder button in the header, or Settings › Projects › Connect folder) when its to-dos belong in the repo; edits agents make there show within seconds.',
-      'Look over In review before you mark it Done.'
+      '一个智能体任务对应一条待办，并把预期结果写进描述：交接内容就是智能体能拿到的全部。',
+      '和智能体谈论某条待办时，用它的地址。',
+      '笔记用于随手记，待办用于要完成的工作。',
+      '当一个项目的待办归属于仓库时，把项目连接到文件夹（标题栏的文件夹按钮，或“设置 › 项目 › 连接文件夹”）；智能体在那边做的修改几秒内就会显示。',
+      '把待办标记为已完成前，先过一遍“审核中”。',
     ]
   },
   {
     id: 'agent-brief',
-    title: 'For your agent',
-    lead: 'Paste this into AGENTS.md, CLAUDE.md or an agent’s prompt.',
+    title: '给你的智能体',
+    lead: '把下面这段粘贴进 AGENTS.md、CLAUDE.md 或智能体的提示里。',
     items: []
   }
 ]
@@ -207,11 +207,11 @@ function sectionHtml(s: Section, copied: Copied): string {
   const after = s.after ? `<p class="guide-lead">${text(s.after)}</p>` : ''
   const brief =
     s.id === 'agent-brief'
-      ? `<div class="guide-brief"><div class="guide-brief-bar"><span>markdown</span>${copyButton('copy-brief', 'text-btn guide-copy', 'Copy the instructions', `${COPY}Copy`, copied)}</div>${codeHtml(AGENT_BRIEF.trimEnd().split('\n'))}</div>`
+      ? `<div class="guide-brief"><div class="guide-brief-bar"><span>markdown</span>${copyButton('copy-brief', 'text-btn guide-copy', '复制说明', `${COPY}Copy`, copied)}</div>${codeHtml(AGENT_BRIEF.trimEnd().split('\n'))}</div>`
       : ''
   return `<section class="guide-sec" id="g-${s.id}" aria-labelledby="g-${s.id}-h"><h2 class="guide-h" id="g-${s.id}-h">${s.title}</h2>${lead}${code}${keys}${items}${after}${brief}</section>`
 }
 
 /** `nav`: the page's way out (pageNavHtml); `copied`: the instructions' Copy feedback. */
 export const guideHtml = (nav: string, copied: Copied): string =>
-  `${nav}\n<h1 class="page-title">Guide</h1>\n<div class="guide">${GUIDE_SECTIONS.map((s) => sectionHtml(s, copied)).join('')}</div>`
+  `${nav}\n<h1 class="page-title">指南</h1>\n<div class="guide">${GUIDE_SECTIONS.map((s) => sectionHtml(s, copied)).join('')}</div>`
