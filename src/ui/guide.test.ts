@@ -27,9 +27,9 @@ const todo: Todo = {
 test('the Guide has its sections in order, with the back button and title', () => {
   const html = guideHtml('<div class="d-nav">nav</div>', null)
   assert.ok(html.startsWith('<div class="d-nav">nav</div>'))
-  assert.match(html, /<h1 class="page-title">Guide<\/h1>/)
+  assert.match(html, /<h1 class="page-title">指南<\/h1>/)
   const titles = [...html.matchAll(/<h2 class="guide-h"[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1])
-  assert.deepEqual(titles, ['Basics', 'Quick add', 'Keys and gestures', 'Working with agents', 'To-dos as files', 'List files', 'Good practice', 'For your agent'])
+  assert.deepEqual(titles, ['基本', '快速添加', '快捷键与手势', '与智能体协作', '待办即文件', '列表文件', '良好实践', '给你的智能体'])
   assert.deepEqual(GUIDE_SECTIONS.map((s) => s.title), titles)
   assert.ok(GUIDE_SECTIONS.find((s) => s.id === 'practice')!.items.length <= 6, 'good practice stays short')
   assert.ok(!/\{\w+\}/.test(html), 'every icon placeholder is filled')
@@ -52,12 +52,12 @@ test('the list files section shows a list file as Todo Kanso reads it; the files
   assert.equal(ids.indexOf('lists'), ids.indexOf('files') + 1)
   const lists = GUIDE_SECTIONS.find((s) => s.id === 'lists')!
   const text = [lists.lead, ...lists.items].join(' ')
-  for (const part of ['`kanso: list`', '`## Backlog`', '`## Done`', '`[x]`', 'sub-issue', '`!high`', '`#label`', '`key:value`', '**Move to its own file**', 'separate files'])
+  for (const part of ['`kanso: list`', '`## Backlog`', '`## Done`', '`[x]`', '子任务', '`!high`', '`#label`', '`key:value`', '移到独立文件', '每条一个文件'])
     assert.ok(text.includes(part), part)
-  for (const part of ['A `Notes:` line', '`done:2026-12-06`', '`created:`', 'within a few seconds', 'a bar at the top of the list', 'Common mistakes', '`- [] `', '`!urgent`', '`@done`', 'renumbering addresses', 'deleting a finished line'])
+  for (const part of ['`Notes:` 行', '`done:2026-12-06`', '`created:`', '几秒内读取', '列表顶部的条', '常见错误', '`- [] `', '`!urgent`', '`@done`', '给地址重新编号', '删除已完成的行'])
     assert.ok(text.includes(part), part)
   const files = GUIDE_SECTIONS.find((s) => s.id === 'files')!.items.join(' ')
-  for (const part of ['`.kanso/config.json`', '**Default folder**', '**Use as list**', '`prefix`', '`project`', 'existing ones keep their addresses']) {
+  for (const part of ['`.kanso/config.json`', '默认文件夹', '作为列表使用', '`prefix`', '`project`', '已有的保持原地址']) {
     assert.ok(files.includes(part), part)
   }
   const example = LIST_EXAMPLE.join('\n') + '\n'
@@ -150,7 +150,8 @@ test('the instructions copy as written and show as monospace with a Copy button'
 })
 
 test('no long unbroken words: nothing pushes the narrow panel sideways', () => {
-  const words = [AGENT_BRIEF, ...QUICK_ADD_EXAMPLES, ...GUIDE_SECTIONS.flatMap((s) => [s.lead ?? '', s.after ?? '', ...s.items])].join(' ').split(/\s+/)
-  const long = words.filter((w) => w.length > 30)
+  const all = [AGENT_BRIEF, ...QUICK_ADD_EXAMPLES, ...GUIDE_SECTIONS.flatMap((s) => [s.lead ?? '', s.after ?? '', ...s.items])].join(' ')
+  // 中文可在任意字间换行，不算“超长不断词”；只警戒 30+ 连续的非空白、非中日韩字符（长 URL/代码/英文）。
+  const long = all.match(/[^\s\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]{30,}/g) ?? []
   assert.deepEqual(long, [])
 })

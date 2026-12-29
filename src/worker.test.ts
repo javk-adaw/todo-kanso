@@ -154,9 +154,9 @@ test('the status bar item follows every change', async () => {
   // The status bar updates after each write; let requests round-trip until it catches up.
   const last = (): { id?: string; text?: string } | undefined =>
     (worker!.host.callsOf('statusBar.update') as { id?: string; text?: string }[]).at(-1)
-  for (let turn = 0; turn < 20 && last()?.text !== '2 open · 1 in progress'; turn++) await worker.request('todos.list')
+  for (let turn = 0; turn < 20 && last()?.text !== '2 个未完成 · 1 个进行中'; turn++) await worker.request('todos.list')
   assert.equal(last()?.id, 'open-count')
-  assert.equal(last()?.text, '2 open · 1 in progress')
+  assert.equal(last()?.text, '2 个未完成 · 1 个进行中')
 })
 
 const WORKSPACES = {
