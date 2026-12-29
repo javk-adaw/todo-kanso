@@ -4,7 +4,7 @@
   "id": "todo-kanso",
   "name": "Todo Kanso",
   "version": "0.5.3",
-  "description": "To-do list and kanban board for Orca, with projects, labels, priorities, markdown notes and tasks you can hand to your coding agents.",
+  "description": "Orca 的待办清单与看板，支持项目、标签、优先级、Markdown 笔记，以及可交给编码智能体的任务。",
   "icon": "images/icon.png",
   "author": {
     "name": "0xskars"
@@ -20,7 +20,7 @@
     "panels": [
       {
         "id": "todo-kanso",
-        "title": "Todo Kanso",
+        "title": "待办",
         "icon": {
           "path": "M2.5 18.2 A9.5 3.8 0 1 0 21.5 18.2 A9.5 3.8 0 1 0 2.5 18.2 Z M5.4 10.4 A6.3 2.9 0 1 0 18 10.4 A6.3 2.9 0 1 0 5.4 10.4 Z M8.7 4.6 A3.6 2.1 0 1 0 15.9 4.6 A3.6 2.1 0 1 0 8.7 4.6 Z",
           "mode": "fill"
@@ -31,7 +31,7 @@
     "customEditors": [
       {
         "id": "board",
-        "title": "To-dos board",
+        "title": "待办看板",
         "extensions": [
           ".todos"
         ],
@@ -44,27 +44,27 @@
     "newFiles": [
       {
         "id": "board",
-        "title": "Open To-dos board",
+        "title": "打开待办看板",
         "extension": ".todos"
       }
     ],
     "commands": [
       {
         "id": "kanso.toggleSidebar",
-        "title": "Todo Kanso: Toggle sidebar",
+        "title": "Todo Kanso：切换侧边栏",
         "action": "sidebar.right.toggle"
       },
       {
         "id": "kanso.refresh",
-        "title": "Todo Kanso: Reload to-dos from connected folders"
+        "title": "Todo Kanso：从已连接的文件夹重新加载待办"
       }
     ],
     "statusBarItems": [
       {
         "id": "open-count",
-        "text": "To-dos",
+        "text": "待办",
         "icon": "check",
-        "tooltip": "Open to-dos",
+        "tooltip": "打开待办",
         "command": "kanso.toggleSidebar"
       }
     ],
@@ -76,8 +76,8 @@
     "settings": [
       {
         "key": "notes.enabled",
-        "title": "Notes pane",
-        "description": "Show temporary notes and .md files under the to-dos in the sidebar.",
+        "title": "笔记面板",
+        "description": "在侧栏待办下方显示临时笔记和 .md 文件。",
         "type": "boolean",
         "default": true
       }

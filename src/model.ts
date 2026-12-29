@@ -630,10 +630,10 @@ export function counts(todos: readonly Todo[]): Record<Filter | Status | 'open',
 
 export function statusBarText(todos: readonly Todo[]): { text: string; tooltip: string } {
   const n = counts(todos)
-  const parts = [n.open ? `${n.open} open` : 'No open to-dos']
-  if (n.doing) parts.push(`${n.doing} in progress`)
-  if (n.review) parts.push(`${n.review} in review`)
-  return { text: parts.join(' · '), tooltip: 'Todo Kanso: toggle sidebar' }
+  const parts = [n.open ? `${n.open} 个未完成` : '没有未完成待办']
+  if (n.doing) parts.push(`${n.doing} 个进行中`)
+  if (n.review) parts.push(`${n.review} 个待审核`)
+  return { text: parts.join(' · '), tooltip: 'Todo Kanso：切换侧边栏' }
 }
 
 /** Group 1: marker and indent; group 2: the tick. */

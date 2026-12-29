@@ -177,8 +177,8 @@ test('checklists count and tick across description and notes', () => {
 
 test('the status bar counts open (backlog included), in progress and in review', () => {
   const list = [todo({ status: 'doing' }), todo({}), todo({ status: 'review' }), todo({ status: 'backlog' }), todo({ status: 'done' })]
-  assert.equal(statusBarText(list).text, '4 open · 1 in progress · 1 in review')
-  assert.equal(statusBarText([]).text, 'No open to-dos')
+  assert.equal(statusBarText(list).text, '4 个未完成 · 1 个进行中 · 1 个待审核')
+  assert.equal(statusBarText([]).text, '没有未完成待办')
 })
 
 test('the box ticks any open status done, and done back to ready; add can start in the backlog', () => {
